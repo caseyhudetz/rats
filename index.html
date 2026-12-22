@@ -385,7 +385,7 @@ footer b{color:var(--ink);font-weight:600}
 <div class="wrap mast">
   <div class="eyebrow">Chicago 311 &middot; Rodent complaints &middot; Ward 44 &middot; <span id="range"></span></div>
   <h1>The <em>Rats</em> of Lakeview</h1>
-  <p class="dek">Rats are not evenly spread across the neighborhood. They live on a short list of blocks, year after year, and the same neighbors keep calling about them. Here is that list.</p>
+  <p class="dek">Rats are not evenly spread across the neighborhood. They live on a short list of blocks, year after year, and the same neighbors keep calling about them. Here is that list, from 311 complaints through August 2026.</p>
   <div class="mastline" id="mastline"></div>
 </div>
 
@@ -409,10 +409,10 @@ footer b{color:var(--ink);font-weight:600}
       <button id="zOut" aria-label="Zoom out">&minus;</button>
     </div>
     <div class="mapkey">
-      <b>Reports per block</b>
+      <b>Each circle is a block</b>
       <u style="background:var(--data-1);opacity:.7"></u>60+&nbsp;&nbsp;
       <u style="background:var(--data-2);opacity:.7"></u>25&ndash;59&nbsp;&nbsp;
-      <u style="background:var(--data-3);opacity:.7"></u>under 25
+      <u style="background:var(--data-3);opacity:.7"></u>under 25 reports
     </div>
     <div class="tip" id="tip"></div>
   </div>
@@ -437,12 +437,13 @@ footer b{color:var(--ink);font-weight:600}
       <p>Ranked by total complaints since 2019. Street View opens at the single address on each block with the most reports.</p>
     </div>
     <div class="offs" id="offs"></div>
+    <p class="lv-note" style="margin:16px 0 0">Seeing rats? Every complaint asks the city for a baiting crew. <a href="https://311.chicago.gov" style="color:inherit">Report it to 311</a>, and report it again if they come back.</p>
   </section>
 
   <section>
     <div class="sechead">
       <h2>How few blocks it is</h2>
-      <p>Every complaint since 2019, with the 330 blocks sorted worst to quietest. Fifteen per cent of the blocks carry forty-five per cent of the calls; the quietest seventy per cent together account for less than a third.</p>
+      <p>Every complaint since 2019, with the 330 blocks sorted worst to quietest. Fifteen percent of the blocks carry forty-five percent of the calls. The quietest seventy percent together account for less than a third.</p>
     </div>
     <div class="concbar" id="concbar"></div>
     <div class="conclegend" id="conclegend"></div>
@@ -490,11 +491,11 @@ footer b{color:var(--ink);font-weight:600}
   <section>
     <div class="sechead">
       <h2>Every block, ranked</h2>
-      <p>Top thirty. Click a row to find it on the map.</p>
+      <p>Top thirty. Tap a block to find it on the map.</p>
     </div>
     <div class="tscroll"><table>
-      <thead><tr><th style="width:36px"></th><th>Block</th><th style="width:120px">Since 2019</th>
-      <th class="n">All time</th><th class="n">Last 12 mo</th><th class="n">Years active</th><th class="n">Median close</th></tr></thead>
+      <thead><tr><th style="width:36px"></th><th>Block</th>
+      <th class="n">Since 2019</th><th style="width:100px;padding-left:20px">By year</th><th class="n">Last 12 months</th><th class="n">Years with a report</th><th class="n">Days to close</th></tr></thead>
       <tbody id="tbody"></tbody>
     </table></div>
   </section>
@@ -503,7 +504,7 @@ footer b{color:var(--ink);font-weight:600}
 
 <footer class="lv-foot"><div class="wrap">
   <b>Source.</b> City of Chicago 311 Service Requests, request type &ldquo;Rodent Baiting/Rat Complaint&rdquo;, filtered to Ward 44. Pulled from the Chicago Data Portal on August 26, 2026. This page carries its own copy of the data and its own map, so it needs no keys, no tile server and no live connection.<br>
-  <b>Where the pin lands.</b> The city geocodes these complaints to the property, not the curb, and rodent baiting happens in the yard and the alley. Across this ward the published coordinate sits a median of <span id="geoMed"></span> metres off the street centreline, and <span id="geoOver"></span> of them land more than 20 metres off, which is roughly the depth of a Chicago lot. Dropping Street View at the raw coordinate therefore lands you behind the building. Each link here is projected back onto the street and aimed at the address instead.<br>
+  <b>Where the pin lands.</b> The city geocodes these complaints to the property, not the curb, and rodent baiting happens in the yard and the alley. Across this ward the published coordinate sits a median of <span id="geoMed"></span> feet off the center of the street, and <span id="geoOver"></span> of them land more than 65 feet off, which is roughly the depth of a Chicago lot. Dropping Street View at the raw coordinate therefore lands you behind the building. Each link here is projected back onto the street and aimed at the address instead.<br>
   <b>Method.</b> Complaints are grouped into 100-address blocks and drawn at the median coordinate of the reports on that block. The street grid is traced from the reports themselves, so only streets that have generated complaints appear. Closure time runs from created date to closed date, excluding tickets left open past a year. Duplicate flags are kept in, because a duplicate is still a neighbor who called.<br>
   <b>Caveat.</b> This maps reports, not rats. A block with organized, persistent neighbors will look worse than a block with the same problem and nobody dialing.
 </div></footer>
@@ -520,7 +521,7 @@ const MONF = ['January','February','March','April','May','June',
               'July','August','September','October','November','December'];
 
 $('#range').textContent = D.first.slice(0,4) + '\u2013' + D.last.slice(0,4);
-$('#geoMed').textContent = D.geo.median;
+$('#geoMed').textContent = Math.round(D.geo.median*3.28084);
 $('#geoOver').textContent = D.geo.over20 + '%';
 
 /* masthead figures */
@@ -907,8 +908,9 @@ $('#tbody').innerHTML = D.blocks.slice(0,30).map((b,i)=>{
   return `<tr data-i="${i}">
     <td class="rk">${String(i+1).padStart(2,'0')}</td>
     <td><button class="rowbtn" data-i="${i}">${b.b}</button></td>
-    <td><svg class="spk" width="56" height="17" viewBox="0 0 56 17">${sp}</svg></td>
-    <td class="n">${b.n}</td><td class="n">${b.r}</td><td class="n">${b.y}</td>
+    <td class="n">${b.n}</td>
+    <td style="padding-left:20px"><svg class="spk" width="56" height="17" viewBox="0 0 56 17">${sp}</svg></td>
+    <td class="n">${b.r}</td><td class="n">${b.y}</td>
     <td class="n">${b.med!==null?b.med.toFixed(1):'\u2013'}</td></tr>`;
 }).join('');
 $('#tbody').addEventListener('click',e=>{const tr=e.target.closest('tr[data-i]');if(tr)flyTo(D.blocks[+tr.dataset.i],4);});
