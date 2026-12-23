@@ -12,12 +12,12 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="The Rats of Lakeview">
 <meta name="twitter:description" content="8,258 rodent complaints filed with Chicago 311 in Ward 44 since 2019, mapped block by block.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230B0D0F'/><circle cx='16' cy='16' r='8.5' fill='%239A5B45'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230B0D0F'/><circle cx='16' cy='16' r='8.5' fill='%236B4A2F'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap">
 <style>
-/* lakeview:start v3
+/* lakeview:start v4
    The shared look for every Lakeview app. Source of truth:
    github.com/caseyhudetz/lab-template/blob/main/design/lakeview.css
    Do not edit this copy. Change the source, then run design/sync.mjs. */
@@ -25,37 +25,37 @@
   color-scheme: light;
 
   /* color */
-  --paper: #FBFAF7;      /* page background */
+  --paper: #FFFFFF;      /* page background */
   --surface: #FFFFFF;    /* cards, sheets, inputs, header */
-  --wash: #F0EEE8;       /* quiet fill: tags, empty states, map ground */
-  --ink: #2B3238;        /* text, strong borders, selected controls */
-  --dim: #5C6469;        /* secondary text */
-  --line: #DAD9D3;       /* hairlines and dividers */
-  --hot: #4A6A98;        /* the app's own accent: primary action, live markers. Set per app below */
-  --app-wash: #E5ECF5;   /* the app's tint: header, highlights. Set per app below */
-  --edge: #858C91;       /* borders on controls */
+  --wash: #F0F0EE;       /* quiet fill: tags, empty states, map ground */
+  --ink: #15181B;        /* text, strong borders, selected controls */
+  --dim: #525A61;        /* secondary text */
+  --line: #D4D6D7;       /* hairlines and dividers */
+  --hot: #1F5FA8;        /* the app's own accent: primary action, live markers. Set per app below */
+  --app-wash: var(--wash); /* highlights. Neutral, never a tint of the accent */
+  --edge: #15181B;       /* borders on controls */
   --alert: #A5503C;      /* errors, late, missing. The same in every app */
   --alert-wash: #F8EAE5;
-  --ok: #3F7350;         /* resolved, cleared, good */
-  --warn: #EBC583;       /* pending, fills only */
-  --info: #3F6FA8;       /* you are here, focus ring */
+  --ok: #0B7A38;         /* resolved, cleared, good */
+  --warn: #F0B44A;       /* pending, fills only */
+  --info: #0E6FD8;       /* you are here, focus ring */
   --hot-wash: var(--app-wash);
   --ok-wash: #E9F1EA;
   --warn-wash: #FAF1DF;
   --warn-ink: #76531C;   /* pending as text */
 
   /* data: high, middle, low. Always in this order, always with a key */
-  --data-1: #BC6A50;
-  --data-2: #DDAA5A;
-  --data-3: #7D9FB0;
-  --data-0: #B9BDBF;     /* no value, or everything else */
+  --data-1: #B5471B;
+  --data-2: #E0A100;
+  --data-3: #2C6390;
+  --data-0: #A6ACB1;     /* no value, or everything else */
 
   /* maps drawn by the app itself */
-  --map-land: #F0EEE8;
-  --map-street: #DEDBD2;
-  --map-major: #C8C4B9;
-  --map-park: #DBE5D2;
-  --map-water: #D0E0E6;
+  --map-land: #F1F1EF;
+  --map-street: #DADBDA;
+  --map-major: #BBBDBD;
+  --map-park: #DCE3D6;
+  --map-water: #CFDDE4;
   --map-label: #6B6F73;
 
   /* type */
@@ -70,16 +70,17 @@
   --shadow-1: 0 2px 10px rgba(43, 50, 56, .16);
 }
 
-/* one accent, one tint and one mark per app. Set <html data-app="rats">.
-   Everything else is shared. A new app adds one line here. */
-[data-app="scoot"] { --hot: #2F7A78; --app-wash: #E3EFED; --mark: 50%; }
-[data-app="rats"] { --hot: #9A5B45; --app-wash: #F5E8E1; --mark: 50% 50% 50% 0; }
-[data-app="graffiti"] { --hot: #7E5C8E; --app-wash: #F0E8F3; --mark: 0; }
-[data-app="jurisdiction"] { --hot: #4A6A98; --app-wash: #E5ECF5; --mark: 0; --mark-turn: rotate(45deg) scale(.85); }
-[data-app="bike"] { --hot: #8A6420; --app-wash: #F6ECD6; --mark: 50% 50% 0 0; }
-[data-app="stump"] { --hot: #55754A; --app-wash: #E7EFE1; --mark: 0 80% 0 80%; }
-[data-app="my-block"] { --hot: #A0566A; --app-wash: #F6E6EA; --mark: 25%; }
-[data-app="soon"] { --hot: #5F62A0; --app-wash: #E9E9F6; --mark: 50% 0 0 50%; }
+/* one strong color per app: header line, main button, key numbers, live markers.
+   Set <html data-app="rats">. Everything else is black, white and shared.
+   A new app adds one line here. */
+[data-app="scoot"] { --hot: #00736F; }
+[data-app="rats"] { --hot: #6B4A2F; }
+[data-app="graffiti"] { --hot: #6A3FA0; }
+[data-app="jurisdiction"] { --hot: #1F5FA8; }
+[data-app="bike"] { --hot: #9B2F6B; }
+[data-app="stump"] { --hot: #2F6B2A; }
+[data-app="my-block"] { --hot: #A65A00; }
+[data-app="soon"] { --hot: #4A4FB5; }
 
 /* base */
 *, *::before, *::after { box-sizing: border-box; }
@@ -91,20 +92,16 @@ body {
 button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--info); outline-offset: 2px; }
 
-/* header: the same bar on every app. Name first, then the app's mark, controls right */
+/* header: the same bar on every app. Name first, controls right, the app's color as the line below */
 .lv-bar {
   display: flex; align-items: center; gap: var(--space-4);
   min-height: 60px; padding: var(--space-2) var(--space-4);
   padding-top: calc(env(safe-area-inset-top, 0px) + var(--space-2));
-  background: var(--app-wash); border-bottom: 1px solid var(--line);
+  background: var(--surface); border-bottom: 4px solid var(--hot);
 }
 .lv-name {
   margin: 0; white-space: nowrap; color: var(--ink); text-decoration: none;
   font: 800 32px/1 var(--font-display); letter-spacing: 0; text-transform: uppercase;
-}
-.lv-name::after {
-  content: ""; display: inline-block; width: 9px; height: 9px; margin-left: 4px;
-  background: var(--hot); border-radius: var(--mark, 50%); transform: var(--mark-turn, none);
 }
 .lv-bar__end { margin-left: auto; display: flex; align-items: center; gap: var(--space-2); }
 
@@ -276,7 +273,7 @@ h1 em{font-style:normal}
 .play:hover{background:var(--ink)}
 .spark{position:relative;height:52px;cursor:crosshair}
 .spark svg{display:block;width:100%;height:100%}
-.spark .win{fill:rgba(154,91,69,.16)}
+.spark .win{fill:rgba(107,74,47,.16)}
 .spark .sbar{fill:var(--dim);opacity:.55}
 .spark .cur{stroke:var(--hot);stroke-width:1}
 .tlaxis{display:flex;justify-content:space-between;font-family:var(--font-data);font-size:12px;
@@ -598,7 +595,7 @@ const LBL = D.streets.filter(s=>s.c>=6).slice(0,20).map(st=>{
 /* block circles */
 const gB=el('g',{}); gRoot.appendChild(gB);
 const rad = v => Math.max(2.2, Math.sqrt(v)*1.55);
-const col = v => v>=60?'#BC6A50' : v>=25?'#DDAA5A' : '#7D9FB0';
+const col = v => v>=60?'#B5471B' : v>=25?'#E0A100' : '#2C6390';
 /* named with aria-label rather than <title>: a <title> child makes the browser draw its
    own native tooltip on top of the styled one */
 const nodes = D.blocks.map(b=>{
@@ -653,7 +650,7 @@ function paint(){
     else{nd.g.style.display='';shown++;
       nd.r0 = MODE==='all'?rad(v):Math.max(2.2,Math.sqrt(v)*3.4);
       nd.c.setAttribute('r',(nd.r0/Math.pow(z,0.42)).toFixed(2));
-      nd.c.setAttribute('fill', MODE==='all'?col(v):(v>=10?'#BC6A50':v>=4?'#DDAA5A':'#7D9FB0'));}
+      nd.c.setAttribute('fill', MODE==='all'?col(v):(v>=10?'#B5471B':v>=4?'#E0A100':'#2C6390'));}
   });
   $('#tlcnt').textContent = fmt(tot)+' complaints \u00b7 '+shown+' blocks';
 }
@@ -845,9 +842,9 @@ $('#offs').innerHTML = D.blocks.slice(0,5).map((b,i)=>{
 
 /* ================= CONCENTRATION ================= */
 const CB=[
-  ['Worst 10 blocks', D.conc[10],            '#BC6A50','#fff'],
-  ['Blocks 11\u201325',   D.conc[25]-D.conc[10], '#D2906B','var(--ink)'],
-  ['Blocks 26\u201350',   D.conc[50]-D.conc[25], '#DDAA5A','var(--ink)'],
+  ['Worst 10 blocks', D.conc[10],            '#B5471B','#fff'],
+  ['Blocks 11\u201325',   D.conc[25]-D.conc[10], '#D9772B','var(--ink)'],
+  ['Blocks 26\u201350',   D.conc[50]-D.conc[25], '#E0A100','var(--ink)'],
   ['Blocks 51\u2013100',  D.conc[100]-D.conc[50],'#8FB0C4','var(--ink)'],
   ['The other '+(D.nblocks-100)+' blocks', 100-D.conc[100], '#D3DCE2','var(--ink)']
 ];
